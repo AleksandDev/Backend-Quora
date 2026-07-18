@@ -1,8 +1,14 @@
-const app = express()
-const db = require('./db');
+import "dotenv/config";
+import app from './src/app.js';
 
-require('dotenv').config();
+const BASE_PORT = Number(process.env.PORT) || 3000;
 
-const app = express();
+let server;
 
-app.use(express.json());
+const startServer = () => {
+    server = app.listen(3000, () => {
+        console.log(`Server is running on http://localhost:3000`);
+    });
+};
+
+startServer();
