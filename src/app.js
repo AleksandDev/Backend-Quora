@@ -1,11 +1,15 @@
 import express from 'express';
 import db from './config/db.js';
 import userRoutes from './routes/usersRoutes.js';
+import postRoutes from './routes/postRoutes.js';
+import categoryRoutes from './routes/categoryRoutes.js';
 
 const app = express();
 
 app.use(express.json());
 app.use(userRoutes);
+app.use(postRoutes);
+app.use(categoryRoutes);
 
 try {
   await db.query('SELECT NOW()');

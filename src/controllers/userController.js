@@ -8,7 +8,8 @@ async function criarUsuario(req, res) {
         const query = 'INSERT INTO usuario (nome, email, senha, foto, data_cadastro) VALUES ($1, $2, $3, $4, $5)';
         const result = await db.query(query, [nome, email, senha, foto, data_cadastro]);
         res.status(201).json({ 
-            message: 'Usuário criado com sucesso'
+            message: 'Usuário criado com sucesso', 
+            usuario: result
         });
     } catch (error) {
         console.error('Erro ao criar usuário:', error);
