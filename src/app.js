@@ -4,6 +4,7 @@ import userRoutes from './routes/usersRoutes.js';
 import postRoutes from './routes/postRoutes.js';
 import categoryRoutes from './routes/categoryRoutes.js';
 import likeRoutes from './routes/likeRoutes.js';
+import commentRoutes from './routes/commentRoutes.js';
 
 const app = express();
 
@@ -12,6 +13,7 @@ app.use(userRoutes);
 app.use(postRoutes);
 app.use(categoryRoutes);
 app.use(likeRoutes);
+app.use(commentRoutes);
 
 try {
   await db.query('SELECT NOW()');
