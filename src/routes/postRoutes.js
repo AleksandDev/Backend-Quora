@@ -11,7 +11,7 @@ import {
 
 const router = express.Router();
 
-router.post('/publicacoes', criarPublicacao);
+router.post('/criar/publicacao', criarPublicacao);
 router.get('/publicacoes', buscarPublicacoes);
 router.get('/publicacoes/:id', buscarPublicacaoPorId);
 router.put('/publicacoes/:id', atualizarPublicacao);

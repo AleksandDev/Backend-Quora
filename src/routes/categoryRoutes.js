@@ -11,7 +11,7 @@ import {
 
 const router = express.Router();
 
-router.post('/categorias', criarCategoria);
+router.post('/criar/categoria', criarCategoria);
 router.get('/categorias', buscarCategorias);
 router.get('/categorias/:id', buscarCategoriaPorId);
 router.put('/categorias/:id', atualizarCategoria);
