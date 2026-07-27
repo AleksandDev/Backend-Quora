@@ -4,9 +4,9 @@ import app from '../app.js';
 
 async function criarUsuario(req, res) {
     try {
-        const { nome, email, senha, foto, data_cadastro } = req.body;
-        const query = 'INSERT INTO usuario (nome, email, senha, foto, data_cadastro) VALUES ($1, $2, $3, $4, $5)';
-        const result = await db.query(query, [nome, email, senha, foto, data_cadastro]);
+        const { nome, email, senha, foto } = req.body;
+        const query = 'INSERT INTO usuario (nome, email, senha, foto) VALUES ($1, $2, $3, $4)';
+        const result = await db.query(query, [nome, email, senha, foto]);
         res.status(201).json({ 
             message: 'Usuário criado com sucesso', 
             usuario: result
@@ -46,9 +46,9 @@ async function buscarUsuarioPorId(req, res) {
 async function atualizarUsuario(req, res) {
     try {
         const { id } = req.params;
-        const { nome, email, senha, foto, data_cadastro } = req.body;
-        const query = 'UPDATE usuario SET nome = $1, email = $2, senha = $3, foto = $4, data_cadastro = $5 WHERE id_usuario = $6';
-        const result = await db.query(query, [nome, email, senha, foto, data_cadastro, id]);
+        const { nome, email, senha, foto } = req.body;
+        const query = 'UPDATE usuario SET nome = $1, email = $2, senha = $3, foto = $4 WHERE id_usuario = $5';
+        const result = await db.query(query, [nome, email, senha, foto, id]);
         if (result.length === 0) {
             return res.status(404).json({ message: 'Usuário não encontrado' });
         }
@@ -62,9 +62,9 @@ async function atualizarUsuario(req, res) {
 async function atualizarUsuarioParcialmente(req, res) {
     try {
         const { id } = req.params;
-        const { nome, email, senha, foto, data_cadastro } = req.body;
-        const query = 'UPDATE usuario SET nome = COALESCE($1, nome), email = COALESCE($2, email), senha = COALESCE($3, senha), foto = COALESCE($4, foto), data_cadastro = COALESCE($5, data_cadastro) WHERE id_usuario = $6';
-        const result = await db.query(query, [nome, email, senha, foto, data_cadastro, id]);
+        const { nome, email, senha, foto } = req.body;
+        const query = 'UPDATE usuario SET nome = COALESCE($1, nome), email = COALESCE($2, email), senha = COALESCE($3, senha), foto = COALESCE($4, foto) WHERE id_usuario = $5';
+        const result = await db.query(query, [nome, email, senha, foto, id]);
         if (result.length === 0) {
             return res.status(404).json({ message: 'Usuário não encontrado' });
         }
